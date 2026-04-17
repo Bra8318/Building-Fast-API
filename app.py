@@ -3,8 +3,17 @@ from fastapi.responses import JSONResponse
 from schema.user_input import UserInput
 import pandas as pd
 from model.predict import predict_data
+from fastapi.middleware.cors import CORSMiddleware
 
 app =FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get('/')
 def home():
@@ -21,9 +30,9 @@ def Life_Expectancy_Predict(data:UserInput):
     }
     try:
         prediction = predict_data('Economic',user_input)
-        return JSONResponse(status_code=200,content={'prediction': prediction})
+        return JSONResponse(status_code=200,content={'status': 'success', 'prediction': prediction})
     except Exception as e:
-        return JSONResponse(status_code=500, content={'error': str(e)})
+        return JSONResponse(status_code=500, content={'status': 'error', 'message': str(e)})
                             
 @app.post('/health')
 def health_predict(data:UserInput):
@@ -38,9 +47,10 @@ def health_predict(data:UserInput):
     }
     try:
         prediction = predict_data('Health',user_input)
-        return JSONResponse(status_code=200,content={'prediction': prediction})
+        return JSONResponse(status_code=200,content={'status': 'success', 'prediction': prediction})
     except Exception as e:
-        return JSONResponse(status_code=500, content={'error': str(e)})
+        return JSONResponse(status_code=500, content={'status': 'error', 'message': str(e)})
+    
 @app.post('/immunity')
 def immunity_predict(data:UserInput):
     user_input = {
@@ -52,9 +62,10 @@ def immunity_predict(data:UserInput):
     }
     try:
         prediction = predict_data('Immunization',user_input)
-        return JSONResponse(status_code=200,content={'prediction': prediction})
+        return JSONResponse(status_code=200,content={'status': 'success', 'prediction': prediction})
     except Exception as e:
-        return JSONResponse(status_code=500, content={'error': str(e)})
+        return JSONResponse(status_code=500, content={'status': 'error', 'message': str(e)})
+    
 @app.post('/nutrition')
 def nutrition_predict(data:UserInput):
     user_input = {
@@ -67,9 +78,9 @@ def nutrition_predict(data:UserInput):
     }
     try:
         prediction = predict_data('Nutrition',user_input)
-        return JSONResponse(status_code=200,content={'prediction': prediction})
+        return JSONResponse(status_code=200,content={'status': 'success', 'prediction': prediction})
     except Exception as e:
-        return JSONResponse(status_code=500, content={'error': str(e)})
+        return JSONResponse(status_code=500, content={'status': 'error', 'message': str(e)})
 
 
     
